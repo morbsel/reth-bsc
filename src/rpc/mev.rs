@@ -522,7 +522,7 @@ impl MevApiImpl {
 
     /// Calculate RawBid hash
     /// This matches the Go implementation: rlpHash(RawBid)
-    fn calculate_raw_bid_hash(raw_bid: &RawBid) -> B256 {
+    pub fn calculate_raw_bid_hash(raw_bid: &RawBid) -> B256 {
         use alloy_primitives::keccak256;
         use alloy_rlp::Encodable;
 
@@ -561,7 +561,7 @@ impl MevApiImpl {
     }
 
     /// Recover builder address from signature
-    fn recover_builder_address(
+    pub fn recover_builder_address(
         raw_bid: &RawBid,
         signature: &alloy_primitives::Bytes,
     ) -> Result<alloy_primitives::Address, String> {
